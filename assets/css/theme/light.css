@@ -23,8 +23,9 @@
     --jcu-logo-shield-color: #003b62;
     --jcu-logo-sun-color: #fdb913;
 
-    --ecosounds-logo-wave-color: #666;
-    --ecosounds-logo-bird-color: #231f20;
+    --ecosounds-logo-accent-color: #00467f;
+    --ecosounds-logo-text-color: #231f20;
+    --ecosounds-logo-wave-color: #ffffff;
 
     --ec-logo-text-color: #000;
 }

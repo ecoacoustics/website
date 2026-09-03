@@ -10,8 +10,8 @@ border_color: var(--oe-platform-a2o-color)
 
 #### Australia Acoustic Observatory (A2O)
 
-- Explore datasets
+- A national acoustic observatory
 - Long-term recordings
-- Australian ecoregions
+- Data from Australian ecoregions
 
 [Go to A2O](https://acousticobservatory.org/)

@@ -20,7 +20,7 @@ Thank you for your patience and understanding as we work with QUT towards restor
 
 ## Update <date>2026-12-18 18:15+10:00</date>
 
-Service is not expected to be restored until at least Monday the 21st, but couldbe delayed until Monday the 4th of January 2027.
+Service is not expected to be restored until at least Monday the 21st, but could be delayed until Monday the 4th of January 2027.
 
 
 To reiterate this, is a precautionary lockdown initiated by QUT for all external services until the Christmas/New Year break is over.

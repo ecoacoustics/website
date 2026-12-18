@@ -6,7 +6,7 @@ draft: false
 ## Ecosounds and the A2O are unavailable
 
 - Incident Status: Ongoing
-- Affected Services: Ecosounds and Australian Acoustic Observatory (A2O)
+- Affected Services: Ecosounds and the Australian Acoustic Observatory (A2O)
 - Incident Start: <date>2026-12-18 13:00+10:00</date>
 - Expected Resolution: Unknown
 

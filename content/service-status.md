@@ -3,7 +3,7 @@ title: There is a current service disruption
 draft: false
 ---
 
-## Open Ecoacoustics Temporary service disruption
+## Ecosounds and the A2O are unavailable
 
 - Incident Status: Ongoing
 - Affected Services: Ecosounds and Australian Acoustic Observatory (A2O)

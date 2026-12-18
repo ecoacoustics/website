@@ -29,6 +29,22 @@
     padding: 0;
 }
 
+.home-page a.service-notice {
+    background: #b43434;
+    color: var(--oe-font-color-bright);
+    display: block;
+    padding: 1rem 0;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    z-index: 2;
+
+    span {
+        text-decoration: underline;
+        white-space: nowrap;
+    }
+}
+
 /* Hero section styles */
 .hero {
     background: var(--oe-color-surface);

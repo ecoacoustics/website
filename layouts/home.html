@@ -9,6 +9,17 @@
     {{ partial "home/hero/hero.html" (dict "page" $ "content" .Content "params" .Params) }}
   {{ end }}
 
+  {{ with .Site.GetPage "/service-status" }}
+    {{ if not .Draft }}
+      <a class="service-notice" href="{{ .RelPermalink }}">
+        <div class="container">
+          <strong>{{ .Title }}:</strong>
+          <span>See more</span>
+        </div>
+      </a>
+    {{ end }}
+  {{ end }}
+
   {{ with $platforms }}
     {{ partial "home/platforms/platforms.html" (dict "page" $ "section" . "content" .Content "params" .Params) }}
   {{ end }}

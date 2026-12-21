@@ -6,8 +6,8 @@ affected_services:
   - Ecosounds
   - the Australian Acoustic Observatory (A2O)
 status: Ongoing
-next_update: 2026-12-21T12:00:00+10:00
-resolution_date: 2027-01-04T12:00:00+10:00
+next_update: 2027-01-04T12:00:00+10:00
+resolution_date: unknown
 ---
 
 We would like to inform our community that the Ecosounds and Australian Acoustic Observatory (A2O) platforms are currently unavailable due to temporary access restrictions affecting online services hosted by the Queensland University of Technology (QUT). These restrictions are preventative - a cautionary measure to ensure services remain secure.

@@ -1,0 +1,3 @@
+{{ $published := where .RegularPages "Draft" false }}
+{{ $active := where $published "Params.status" "ne" "Resolved" }}
+{{ return (sort $active "Params.date" "desc") }}

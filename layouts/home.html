@@ -10,11 +10,11 @@
   {{ end }}
 
   {{ with .Site.GetPage "/service-status" }}
-    {{ if not .Draft }}
+    {{ if and (not .Draft) (partial "service-status/active.html" .) }}
       <a class="service-notice" href="{{ .RelPermalink }}">
         <div class="container">
-          <strong>{{ .Title }}:</strong>
-          <span>See more</span>
+          <strong>Service disruption:</strong>
+          <span>View current incidents</span>
         </div>
       </a>
     {{ end }}

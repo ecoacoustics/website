@@ -1,0 +1,43 @@
+{{/* Hugo infers dates from filenames, so check the incident's own YAML. */}}
+{{ $fields := readFile .File.Filename | strings.TrimSuffix .RawContent | transform.Unmarshal (dict "format" "yaml") }}
+{{ $services := $fields.affected_services }}
+{{ if or (not $services) (not (reflect.IsSlice $services)) }}
+  {{ errorf "%s: affected_services must be a non-empty list" .File.Path }}
+{{ else }}
+  {{ range $services }}
+    {{ if or (ne (printf "%T" .) "string") (not (strings.TrimSpace .)) }}
+      {{ errorf "%s: affected_services must contain service names" $.File.Path }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range slice "status" "resolution_date" }}
+  {{ $value := index $fields . }}
+  {{ if or (ne (printf "%T" $value) "string") (not (strings.TrimSpace $value)) }}
+    {{ errorf "%s: %s must be a non-empty string" $.File.Path . }}
+  {{ end }}
+{{ end }}
+
+{{ $dates := dict }}
+{{ range slice "date" "next_update" }}
+  {{ $value := index $fields . }}
+  {{ if and (eq . "next_update") (eq $value "Unknown") }}
+    {{ $dates = merge $dates (dict . $value) }}
+    {{ continue }}
+  {{ end }}
+  {{ $formatted := try (time.Format "2006-01-02 15:04-07:00" $value) }}
+  {{ if or (ne (printf "%T" $value) "string") $formatted.Err }}
+    {{ errorf "%s: %s must be a valid date" $.File.Path . }}
+    {{ continue }}
+  {{ end }}
+  {{ $dates = merge $dates (dict . $formatted.Value) }}
+{{ end }}
+
+<ul>
+  <li><strong>Incident status:</strong> {{ $fields.status }}</li>
+  {{ if reflect.IsSlice $services }}
+    <li><strong>Affected services:</strong> {{ delimit $services ", " " and " }}</li>
+  {{ end }}
+  <li><strong>Incident start:</strong> {{ $dates.date }}</li>
+  <li><strong>Next update:</strong> {{ $dates.next_update }}</li>
+  <li><strong>Expected resolution:</strong> {{ $fields.resolution_date }}</li>
+</ul>

@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <article class="markdown">
+    <h1>{{ .Title }}</h1>
+    {{ $active := partial "service-status/active.html" . }}
+    <p>{{ len $active }} active incident{{ if ne (len $active) 1 }}s{{ end }}.</p>
+    {{ range $active }}
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ partial "service-status/details.html" . }}
+      {{ .Summary }}
+      <p><a href="{{ .RelPermalink }}">See more<span class="sr-only"> about {{ .Title }}</span></a></p>
+    {{ end }}
+
+    {{ $published := where .RegularPages "Draft" false }}
+    {{ $previous := sort (where $published "Params.status" "Resolved") "Params.date" "desc" }}
+    {{ with $previous }}
+      <h2>Previous incidents</h2>
+      <ul class="service-status-previous">
+        {{ range . }}
+          <li>
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02 15:04-07:00" }}</time>
+            <span><a href="{{ .RelPermalink }}">{{ .Title }}</a> ({{ .Params.status }})</span>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </article>
+{{ end }}

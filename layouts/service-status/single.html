@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <article class="markdown">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{ partial "service-status/details.html" . }}
+    {{ .Content }}
+  </article>
+{{ end }}
